@@ -2,7 +2,7 @@
 
 An open-source Android download manager for direct HTTPS links. Android 10+ · Apache-2.0 · early development
 
-Paste a URL or share one from your browser. Select 1, 2, 4 or 8 connections and tap **下載到 Downloads**. The first UI is in Traditional Chinese.
+Paste a URL or share one from your browser. Select 1, 2, 4 or 8 connections and use the download button to save the file to Downloads. The first UI is in Traditional Chinese.
 
 ## How it works
 
