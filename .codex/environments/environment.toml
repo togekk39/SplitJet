@@ -1,0 +1,20 @@
+version = 1
+name = "SplitJet"
+
+[setup]
+script = "sh scripts/codex.sh setup"
+
+[[actions]]
+name = "Transfer tests"
+icon = "test"
+command = "sh tests/run.sh"
+
+[[actions]]
+name = "Android checks and debug APK"
+icon = "tool"
+command = "sh scripts/codex.sh check"
+
+[[actions]]
+name = "Check cached Android build"
+icon = "run"
+command = "sh scripts/codex.sh offline"

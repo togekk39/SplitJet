@@ -2,9 +2,11 @@ name: Android
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+
 jobs:
   debug:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -14,10 +16,12 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-      - run: sh tests/run.sh
-      - run: gradle testDebugUnitTest assembleDebug
+      - name: Prepare Android SDK, run tests and lint, and build the APK
+        run: sh scripts/codex.sh prepare
+      - name: Verify the cached build with Gradle offline
+        run: |
+          ./gradlew --no-daemon --offline :app:clean
+          sh scripts/codex.sh offline
       - uses: actions/upload-artifact@v4
         with:
           name: SplitJet-debug
